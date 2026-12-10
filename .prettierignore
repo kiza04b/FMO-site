@@ -1,0 +1,10 @@
+.next
+node_modules
+coverage
+package-lock.json
+next-env.d.ts
+functions/lib
+functions/node_modules
+functions/package-lock.json
+# Arquivo regravado automaticamente pelo `next dev`.
+AGENTS.md

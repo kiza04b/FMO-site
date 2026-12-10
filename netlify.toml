@@ -1,0 +1,9 @@
+# Configuração de deploy na Netlify.
+# O runtime do Next.js (OpenNext) é aplicado automaticamente pela Netlify; não é necessário
+# fixar `@netlify/plugin-nextjs`. Veja docs/DEPLOY_NETLIFY.md.
+
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"

@@ -1,0 +1,69 @@
+rules_version = '2';
+
+// Regras do Football Manager Online.
+//
+// Princípios:
+// 1. NEGAR POR PADRÃO: o último bloco nega tudo que não foi liberado explicitamente.
+// 2. O CLIENTE SÓ LÊ. Toda escrita passa pelas Cloud Functions (Admin SDK, que ignora estas
+//    regras e autoriza por conta própria). Assim papéis, contadores e vagas não podem ser
+//    forjados pelo navegador.
+// 3. Leitura exige e-mail verificado + vínculo com o universo (documento em members/{uid}).
+//    Cada get()/exists() nas regras conta como 1 leitura cobrada.
+// 4. Convites só para proprietário/administrador. `operations` e `rateLimits` são internos.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function verified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function memberPath(universeId) {
+      return /databases/$(database)/documents/universes/$(universeId)/members/$(request.auth.uid);
+    }
+
+    function isMember(universeId) {
+      return verified() && exists(memberPath(universeId));
+    }
+
+    function isManagerOfUniverse(universeId) {
+      return verified() && get(memberPath(universeId)).data.role in ['owner', 'admin'];
+    }
+
+    // Catálogo de clubes: leitura para usuários verificados; escrita só por script administrativo.
+    match /clubCatalog/{clubId} {
+      allow read: if verified();
+      allow write: if false;
+    }
+
+    match /universes/{universeId} {
+      allow read: if isMember(universeId);
+      allow write: if false;
+
+      match /members/{memberUid} {
+        allow read: if isMember(universeId);
+        allow write: if false;
+      }
+
+      match /clubs/{clubId} {
+        allow read: if isMember(universeId);
+        allow write: if false;
+      }
+
+      match /invites/{inviteId} {
+        allow read: if isManagerOfUniverse(universeId);
+        allow write: if false;
+      }
+    }
+
+    // Índice "meus universos": cada usuário só lê o próprio.
+    match /users/{userId}/memberships/{universeId} {
+      allow read: if verified() && request.auth.uid == userId;
+      allow write: if false;
+    }
+
+    // Tudo o mais (inclusive users/*/operations e rateLimits): fechado para o cliente.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
