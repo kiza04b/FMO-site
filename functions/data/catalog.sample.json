@@ -1,0 +1,125 @@
+{
+  "source": "sample",
+  "clubs": [
+    {
+      "id": "exemplo-01",
+      "name": "Clube de Exemplo 01",
+      "shortName": "EX01",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-02",
+      "name": "Clube de Exemplo 02",
+      "shortName": "EX02",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-03",
+      "name": "Clube de Exemplo 03",
+      "shortName": "EX03",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-04",
+      "name": "Clube de Exemplo 04",
+      "shortName": "EX04",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-05",
+      "name": "Clube de Exemplo 05",
+      "shortName": "EX05",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-06",
+      "name": "Clube de Exemplo 06",
+      "shortName": "EX06",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-07",
+      "name": "Clube de Exemplo 07",
+      "shortName": "EX07",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-08",
+      "name": "Clube de Exemplo 08",
+      "shortName": "EX08",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-09",
+      "name": "Clube de Exemplo 09",
+      "shortName": "EX09",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-10",
+      "name": "Clube de Exemplo 10",
+      "shortName": "EX10",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-11",
+      "name": "Clube de Exemplo 11",
+      "shortName": "EX11",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-12",
+      "name": "Clube de Exemplo 12",
+      "shortName": "EX12",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-13",
+      "name": "Clube de Exemplo 13",
+      "shortName": "EX13",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-14",
+      "name": "Clube de Exemplo 14",
+      "shortName": "EX14",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-15",
+      "name": "Clube de Exemplo 15",
+      "shortName": "EX15",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-16",
+      "name": "Clube de Exemplo 16",
+      "shortName": "EX16",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-17",
+      "name": "Clube de Exemplo 17",
+      "shortName": "EX17",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-18",
+      "name": "Clube de Exemplo 18",
+      "shortName": "EX18",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-19",
+      "name": "Clube de Exemplo 19",
+      "shortName": "EX19",
+      "country": "XX"
+    },
+    {
+      "id": "exemplo-20",
+      "name": "Clube de Exemplo 20",
+      "shortName": "EX20",
+      "country": "XX"
+    }
+  ]
+}
